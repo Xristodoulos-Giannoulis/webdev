@@ -1,0 +1,231 @@
+body.no-scroll {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden; /* Prevent unwanted scrollbars */
+}
+body{
+    margin: 0;
+    padding: 0%;
+}
+
+/* Full background */
+.main-container {
+    background: url('../background.jpg') no-repeat center center;
+    background-size: cover; /* ensures full coverage */
+    width: 100%;
+    height: 100vh; /* fills viewport */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    font-family: 'Marcellus', serif;
+}
+
+.overlay {
+    background: rgba(0, 0, 0, 0.553); /* slight dark overlay */
+    padding: 40px;
+    border-radius: 10px;
+    position: relative; /* For positioning children like the back button */
+}
+
+.welcome-text {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.register-text {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.button-group {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    min-width: 150px;
+}
+
+.user-btn {
+    background-color: #00a2ff; /* Blue */
+    color: white;
+}
+
+.user-btn:hover {
+    background-color: #0056b3;
+}
+.user-lgin-btn {
+    background-color: #00a2ff; /* Blue */
+    color: white;
+}
+
+.user-lgin-btn:hover {
+    background-color: #0056b3;
+}
+
+.black-btn {
+    background-color: #212529; /* A dark, near-black color */
+    color: white;
+}
+
+.black-btn:hover {
+    background-color: #343a40;
+}
+
+.red-btn {
+    background-color: #92121f; 
+    color: white;
+}
+
+.red-btn:hover {
+    background-color: #7b1721;
+}
+
+.band-btn {
+    background-color: #2afe5bd0;
+    color: white;
+}
+
+.band-btn:hover {
+    background-color: #1e7e34;
+}
+
+.btn img {
+    margin-left: 10px;
+}
+
+/* Form Styles for Login & Registration */
+.register-form {
+    min-width: 350px;
+}
+
+.register-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    text-align: left;
+}
+
+.register-form input[type="text"],
+.register-form input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: background 0.3s ease, border 0.3s ease;
+}
+
+.register-form input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid #00a2ff;
+}
+
+
+.hidden {
+    display: none;
+}
+
+.review-btn {
+    background-color: #6f42c1; 
+    color: white;
+}
+
+.review-btn:hover {
+    background-color: #5a2f9c;
+}
+
+.test-btn {
+    background-color: #343a40; 
+    color: white;
+}
+
+.test-btn:hover {
+    background-color: #23272b;
+}
+
+.back_button {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+}
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #262626;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.back-btn:hover {
+    background-color: #444;
+}
+
+.back-btn img {
+    width: 18px;
+    height: 18px;
+}
+
+/* Login Form Styles */
+#login-container .app-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Creates space between form elements */
+    min-width: 300px;
+}
+
+#login-container .app-form label {
+    text-align: left;
+    font-weight: 500;
+}
+
+#login-container .app-form input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: background 0.3s ease, border 0.3s ease;
+}
+
+#login-container .app-form input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid #00a2ff;
+}
+
+#login-container .app-form .button-group {
+    margin-top: 10px;
+}
+
+.button-group a {
+    text-decoration: none;
+}

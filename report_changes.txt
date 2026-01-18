@@ -1,0 +1,30 @@
+== Backend Changes for Registration (Exercise 1) ==
+
+[Server API - app.js]
+- Added middleware to parse JSON request bodies.
+- Added POST /api/check-uniqueness endpoint for real-time validation.
+- Added POST /api/register/user endpoint for new user registration.
+- Added POST /api/register/band endpoint for new band registration.
+- All registration endpoints include server-side validation to prevent duplicates.
+
+[Database Logic]
+- Created `db_checks.js` to check for existing usernames/emails across both tables using an `EXISTS ... OR EXISTS` query.
+- Modified `database.js` to export the database connection function.
+- NOTE: The file `db_checks.js` was created by the agent; `database.js` and `databaseInsert.js` are original project files.
+
+== Client-Side Changes for Registration (Exercise 1) ==
+
+[Real-Time Validation - user_register.js & band_register.js]
+- Implemented real-time, "as-you-type" validation for both username and email fields.
+- Changed validation trigger from a 'blur' event to a debounced 'input' event for instant feedback and improved performance.
+- Updated client-side validation logic to send a POST request to the backend, aligning it with the API.
+- Ensured UI for feedback messages ("...is available") is consistent for both fields.
+
+== Bug Fixes ==
+- **Server:** Fixed a critical bug in `database.js` where the database name was not specified in the connection, causing all database operations to fail with a 500 Internal Server Error.
+- **Client:** Fixed a `TypeError` in `valid_pass.js` by adding the missing `id="registerForm"` to the user registration form, allowing password validation to run correctly.
+- **Client:** Removed the HTML `pattern` attribute from password fields to resolve a browser-specific "Invalid regular expression" warning.
+- **Client:** Prevented "400 Bad Request" errors by adding a guard clause to stop uniqueness checks on empty input fields.
+
+== General ==
+- Renamed `tst.txt` to `report_changes.txt`.

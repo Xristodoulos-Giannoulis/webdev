@@ -1,0 +1,188 @@
+body{
+    margin: 0;
+    padding: 0%;
+}
+
+
+.overlay {
+    background: rgba(0, 0, 0, 0.553); /* slight dark overlay */
+    padding: 40px;
+    border-radius: 10px;
+}
+
+.band-register {
+    background: url('../background.jpg') no-repeat center center;
+    background-size: cover; /* for the image to be covering the whole bg*/
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: 'Marcellus', serif;
+    padding: 40px 20px; /* so content isn't glued to edges */ 
+    box-sizing: border-box; /*padding and stuff is included in the width = 100% so that we dont get mroe than that*/
+}
+.back_button {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    font-family: 'Marcellus', serif;
+
+}
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #262626;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.back-btn img {
+    width: 18px;
+    height: 18px;
+}
+
+.app-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 30px; /* row and column spacing */
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: left;
+    color: white;
+}
+
+/* Make some fields span full width */
+.app-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.app-form input,
+.app-form select,
+.app-form button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: none;
+    background: rgba(255, 255, 255, 0.1); /* not 100% opacity*/
+    color: white;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: background 0.3s ease, border 0.3s ease;
+}
+
+/* On focus - When we are inside the selected input or select block */
+.app-form input:focus,
+.app-form select:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid #00a2f0;
+}
+
+.app-form div {
+    grid-column: span 2; /* full width row */
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.app-form div input[type="radio"] {
+    width: auto;
+}
+
+/* Some fields should span 2 columns (full width) */
+.password-wrapper,
+#password,
+#confirm-password,
+#band_description,
+#music_genres,
+#address,
+#telephone,
+#country,
+button.submit-btn {
+    grid-column: span 2;
+}
+
+/* Dark theme select */
+.app-form select {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+.app-form select option {
+    background: rgba(0, 0, 0, 0.8); 
+    color: white;                   
+}
+
+/* Submit button */
+.app-form button.submit-btn {    
+    background-color: #00324f;
+    color: white;
+    font-size: 1.2rem;
+    padding: 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background 0.3s ease;
+    opacity: 1;
+}
+
+.app-form button.submit-btn:hover {
+    background-color: #0056b3;
+}
+.app-form .password-wrapper {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.app-form .password-wrapper input {
+    flex: 1; /*take all available space */
+}
+
+.app-form .password-wrapper .pw-toggle-btn {
+    width: 42.67px; 
+    height: 42.67px; 
+    padding: 0;
+    background: rgba(201, 201, 201, 0.15);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s ease;
+}
+
+.app-form .password-wrapper .pw-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    
+}
+.app-form .password-wrapper .pw-toggle-btn.active {
+    background: rgba(255, 255, 255, 0.8);
+}
+.app-form .password-wrapper .pw-strength-btn {
+    width: 42.67px;
+    height: 42.67px;
+    padding: 0;
+    background: rgba(201, 201, 201, 0.15);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s ease;
+}
+
+.app-form .password-wrapper .pw-strength-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+.app-form .password-wrapper .pw-strength-btn.active {
+    background: rgba(255, 255, 255, 0.8);
+}

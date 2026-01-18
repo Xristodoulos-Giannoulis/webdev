@@ -1,0 +1,37 @@
+This document outlines the login/logout implementation approach used in the provided "General Example" project. We will use this as inspiration for our own implementation.
+
+### 1. Overall Architecture & Dependencies
+- **Architecture:** The example uses a Single Page Application (SPA) approach. The main page (`index.ejs` or `.html`) acts as a shell. It uses jQuery's `.load()` function to dynamically fetch and inject different HTML content (like login or registration forms) into a specific `div` without reloading the entire page.
+- **Data Storage:** All user data is stored in a simple in-memory JavaScript array within `app.js`. **Our project will use its MySQL database instead.**
+- **Dependencies:** The core logic relies on `express`, `express-session`, and `cookie-parser`.
+
+### 2. Session Management
+- **Library:** It uses `express-session` to manage user sessions.
+- **Configuration:** The session is configured in `app.js` with the following options:
+  - `secret`: A hardcoded, non-secure string (e.g., 'hy359').
+  - `resave`: `false`
+  - `saveUninitialized`: `true`
+  - `cookie: { secure: false }` (meaning the cookie can be sent over HTTP).
+
+### 3. Login Process
+- **Data Format:** The client sends login data as `application/x-www-form-urlencoded`, which is different from the JSON format we currently use for registration.
+- **Backend Endpoint (`POST /login`):**
+  1. It receives the `username` and `password` from the request body.
+  2. It searches the in-memory array to find a user with a matching `username`.
+  3. **Authentication Method:** It directly compares the password submitted in the form with the password stored in the user object (`user.password === submitted_password`). This is a **plaintext password comparison**.
+  4. **Session Creation:** If the username and password match, it creates a session by setting `req.session.user` to an object containing the user's details.
+  5. It then sends a "Success" response. If the credentials do not match, it sends an error status.
+
+### 4. Logout Process
+- **Backend Endpoint (`POST /logout`):**
+  1. This endpoint is called when the user clicks the logout button.
+  2. It checks if a session exists (`req.session.user`).
+  3. It calls `req.session.destroy()` to completely remove the session and log the user out.
+  4. It sends a "Successful Logout" response.
+
+### 5. Checking Login Status
+- The application checks if a user is already logged in when the main page first loads.
+- It does this by making a `GET` request to a `/login` endpoint.
+- The server checks if `req.session.user` exists. If it does, it sends back the user's data; otherwise, it sends an error, and the frontend knows to display the login/register buttons.
+
+This approach provides a clear blueprint for implementing login, logout, and session management in our own application.

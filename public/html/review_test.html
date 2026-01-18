@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review API Tester</title>
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/review_test.css">
+</head>
+<body>
+    <div class="main-container">
+        <div class="back_button">
+            <a href="../index.html">
+                <button class="btn back-btn">
+                    <span>Home</span>
+                </button>
+            </a>
+        </div>
+        <!-- Used a bit of ai to swap between tabs-->
+        <div class="tester-container">
+            <header>
+                <h1>Review API Tester</h1>
+                <p>Select a tab to test an endpoint.</p>
+            </header>
+
+            <div class="tab-nav">
+                <button class="tab-link active" data-tab="post">POST /review/</button>
+                <button class="tab-link" data-tab="get">GET /reviews/:band_name</button>
+                <button class="tab-link" data-tab="put">PUT /reviewStatus/:id/:status</button>
+                <button class="tab-link" data-tab="delete">DELETE /reviewDeletion/:id</button>
+            </div>
+
+            <div class="tab-content">
+                <!-- POST Tab -->
+                <div id="post" class="tab-pane active">
+                    <h2>Create a Review</h2>
+                    <form id="post-review-form" class="api-form">
+                        <label for="post-band-name">Band Name:</label>
+                        <input type="text" id="post-band-name" name="band_name" required>
+                        <label for="post-sender">Sender:</label>
+                        <input type="text" id="post-sender" name="sender" required>
+                        <label for="post-review">Review:</label>
+                        <textarea id="post-review" name="review" rows="3" required></textarea>
+                        <label for="post-rating">Rating (1-5):</label>
+                        <input type="number" id="post-rating" name="rating" min="1" max="5" required>
+                        <button type="submit" class="btn review-btn">Create Review</button>
+                    </form>
+                    <div id="post-review-response" class="api-response"></div>
+                </div>
+
+                <!-- GET Tab -->
+                <div id="get" class="tab-pane">
+                    <h2>Get Reviews</h2>
+                    <form id="get-reviews-form" class="api-form">
+                        <label for="get-band-name">Band Name (or 'all'):</label>
+                        <input type="text" id="get-band-name" name="band_name" value="all" required>
+                        <label for="get-rating-from">Rating From (1-5):</label>
+                        <input type="number" id="get-rating-from" name="ratingFrom" min="1" max="5">
+                        <label for="get-rating-to">Rating To (1-5):</label>
+                        <input type="number" id="get-rating-to" name="ratingTo" min="1" max="5">
+                        <button type="submit" class="btn test-btn">Get Reviews</button>
+                    </form>
+                    <div id="get-reviews-response" class="api-response"></div>
+                </div>
+
+                <!-- PUT Tab -->
+                <div id="put" class="tab-pane">
+                    <h2>Update Review Status</h2>
+                    <form id="put-status-form" class="api-form">
+                        <label for="put-review-id">Review ID:</label>
+                        <input type="text" id="put-review-id" name="review_id" required>
+                        <label for="put-status">New Status:</label>
+                        <select id="put-status" name="status">
+                            <option value="published">Published</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                        <button type="submit" class="btn review-btn">Update Status</button>
+                    </form>
+                    <div id="put-status-response" class="api-response"></div>
+                </div>
+
+                <!-- DELETE Tab -->
+                <div id="delete" class="tab-pane">
+                    <h2>Delete a Review</h2>
+                    <form id="delete-review-form" class="api-form">
+                        <label for="delete-review-id">Review ID:</label>
+                        <input type="text" id="delete-review-id" name="review_id" required>
+                        <button type="submit" class="btn red-btn">Delete Review</button>
+                    </form>
+                    <div id="delete-review-response" class="api-response"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../js/review_test.js" defer></script>
+</body>
+</html>

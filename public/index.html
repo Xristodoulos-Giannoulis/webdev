@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Website">
+    <meta name="keywords" content="band,  user, register">
+    <meta name="author" content="Χριστόδολος Γιαννούλης">
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Ιστοσελίδα Εγγραφής</title>
+</head>
+<body class="no-scroll">
+    <div class="main-container">
+        <div class="overlay">
+            <div id="login-back-container" class="back_button hidden">
+                <button id="login-back-btn" class="btn back-btn">
+                    <span>Back</span>
+                    <img src="https://img.icons8.com/ios-filled/24/ffffff/back--v1.png" alt="Back Icon">
+                </button>
+            </div>
+            <h1 id="welcome-text" class="welcome-text">Welcome!</h1>
+            
+            <div id="initial-actions">
+                <p class="register-text">Register as:</p>
+                <div class="button-group">
+                    <!-- User button -->
+                    <a href="html/user_register.html">
+                        <button class="btn user-btn">
+                            <span>User</span>
+                            <img src="https://img.icons8.com/ios-filled/24/ffffff/user.png" alt="User Icon">
+                        </button>
+                    </a>
+                    <!-- Band button -->
+                    <a href="html/band_register.html">
+                        <button class="btn band-btn">
+                            <span>Band</span>
+                            <img src="https://img.icons8.com/ios-filled/24/ffffff/conference.png" alt="Band Icon">
+                        </button>
+                    </a>
+                </div>
+                <p class="register-text">Login:</p>
+                <div class="button-group">
+                    <!-- Login button -->
+                    <button id="login-btn" class="btn user-lgin-btn">
+                        <span>User Login</span>
+                        <img src="https://img.icons8.com/ios-filled/24/ffffff/login-rounded-right.png" alt="Login Icon">
+                    </button>
+                </div>
+            </div>
+
+            <!-- Review Actions -->
+            <div id="review-actions">
+                <p class="register-text">Leave a review!</p>
+                <div class="button-group review-section">
+                    <a href="html/review.html">
+                        <button class="btn review-btn">
+                            <span>Review</span>
+                            <img src="https://img.icons8.com/ios-filled/24/ffffff/star--v1.png" alt="Star Icon">
+                        </button>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Review Test Actions -->
+            <div id="test-actions">
+                <p class="register-text">Review Functions Test</p>
+                <div class="button-group review-test-section">
+                    <a href="html/review_test.html">
+                        <button class="btn test-btn">
+                            <span>Test</span>
+                        </button>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hidden Login Form -->
+            <div id="login-container" class="hidden">
+                <form id="login-form" class="app-form">
+                    <label for="username">Username:</label>
+                    <input type="text" id="login-username" name="username" required>
+                    <label for="password">Password:</label>
+                    <input type="password" id="login-password" name="password" required>
+                    <div class="button-group">
+                        <button type="submit" class="btn user-lgin-btn">
+                            <span>Login</span>
+                            <img src="https://img.icons8.com/ios-filled/24/ffffff/login-rounded-right.png" alt="Login Icon">
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <!-- Hidden Logged-In View -->
+            <div id="profile-container" class="hidden">
+                <!-- User-specific content will go here -->
+            </div>
+
+        </div>
+    </div>
+    <script src="js/login.js" defer></script>
+</body>

@@ -1,0 +1,114 @@
+const mysql = require('mysql2/promise');
+
+
+let connection;
+
+async function getConnection() {
+  if (!connection) {
+    connection = await mysql.createConnection({
+      host: "localhost",
+      port: 3306,
+      user: "root",
+      password: "",
+      database: "HY359_2025",
+    });
+    console.log('MySQL connection established.');
+  }
+  return connection;
+}
+
+
+// New function to retrieve all users
+async function getAllUsers() {
+  try {
+    const conn = await getConnection();
+    const [rows] = await conn.query('SELECT * FROM users');
+    return rows;
+  } catch (err) {
+    throw new Error('DB error: ' + err.message);
+  }
+}
+
+async function getUserByCredentials(username, password) {
+  try {
+    const conn = await getConnection();
+
+    const selectQuery = `
+      SELECT * FROM users
+      WHERE username = ? AND password = ?
+    `;
+
+    const [rows] = await conn.execute(selectQuery, [username, password]);
+
+    return rows; // returns an array of matching users (likely 0 or 1)
+  } catch (err) {
+    throw new Error('DB error: ' + err.message);
+  }
+}
+
+
+async function updateUser(userId, updates) { //different than original because it's for many fields
+  try {
+    const conn = await getConnection();
+    
+    const fields = Object.keys(updates);
+    const values = Object.values(updates);
+
+    if (fields.length === 0) {
+      return 'No fields to update.';
+    }
+
+    const setClause = fields.map(field => `\`${field}\` = ?`).join(', ');
+
+    const updateQuery = `
+      UPDATE users
+      SET ${setClause}
+      WHERE user_id = ?
+    `;
+
+    const [result] = await conn.execute(updateQuery, [...values, userId]);
+
+    if (result.affectedRows === 0) {
+      return 'No user found with that ID.';
+    }
+
+    return 'User updated successfully.';
+  } catch (err) {
+    throw new Error('DB error: ' + err.message);
+  }
+}
+
+async function deleteUser(username) {
+  try {
+    const conn = await getConnection();
+
+    const deleteQuery = `
+      DELETE FROM users
+      WHERE username = ?
+    `;
+
+    const [result] = await conn.execute(deleteQuery, [username]);
+
+    if (result.affectedRows === 0) {
+      return 'No user found with that username.';
+    }
+
+    return 'User deleted successfully.';
+  } catch (err) {
+    throw new Error('DB error: ' + err.message);
+  }
+}
+
+
+async function getUserById(id) {
+  try {
+    const conn = await getConnection();
+    const [rows] = await conn.execute('SELECT * FROM users WHERE user_id = ?', [id]);
+    return rows[0]; // returns a single user object or undefined
+  } catch (err) {
+    throw new Error('DB error: ' + err.message);
+  }
+}
+
+
+module.exports = {getAllUsers, getUserByCredentials, updateUser, deleteUser, getUserById};

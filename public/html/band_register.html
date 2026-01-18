@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Website">
+    <meta name="keywords" content="band,  user, register">
+    <meta name="author" content="Χριστόδολος Γιαννούλης">
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/band-style.css">
+    <title>Ιστοσελίδα Εγγραφής | Band </title>
+</head>
+<!DOCTYPE html>
+<body>
+    <div class="band-register">
+        <div class="back_button">
+            <a href="../index.html">
+                <button class="btn back-btn">
+                    <span>Back</span>
+                    <img src="https://img.icons8.com/ios-filled/24/ffffff/back--v1.png" alt="Back Icon"> <!-- Gen AI was used-->
+                </button>
+            </a>
+        </div>
+        <div class ="overlay">
+            <h1 class="welcome-text">Band Registration</h1>
+                <form class="app-form" id="registerForm">
+
+                    <label for="username">*Username:</label>
+                    <input type="text" id="username" name="username" minlength="6" pattern="^[A-Za-z][A-Za-z0-9]{5,}$" required>
+
+                    <label for="email">*Email:</label>
+                    <input type="email" id="email" name="email" required>
+
+                    <label for="password">*Κωδικός χρήστη:</label>
+
+                    <!--Div class it'll help to adjust the positioning better-->
+                    <div class="password-wrapper">
+                        <input type="password" id="password" name="password" minlength="8" maxlength="14"
+                            pattern="[A-Za-z0-9!@#$%^&*()_\\+]{8,14}" required>
+                        <button type="button" id="togglePassword" class="pw-toggle-btn">👁</button>
+                        <button type="button" id="checkStrength" class="pw-strength-btn" title="Click me to see password strength!">💪</button>
+                    </div>
+                    <div id="passwordStrengthMsg"></div>
+
+                    <label for="confirm-password">*Επιβεβαίωση κωδικού:</label>
+                    <input type="password" id="confirm-password" name="confirm-password" minlength="8" maxlength="14"pattern="^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+]).{8,14}$" required>
+
+                    <label for="band_name">*Band name:</label>
+                    <input type="text" id="firstname" name="band_name" minlength="3" maxlength="30" pattern="^[A-Za-zΑ-Ωα-ωάέίήύόώϊϋΰΐ]+$" required>
+                    
+                    <label for="music_genres">*Είδη Μουσικής </label>
+                    <input type="text" id="music_genres" name="music_genres" minlength="3" maxlength="200" pattern="^[A-Za-zΑ-Ωα-ωάέίήύόώϊϋΰΐ, ]+$" required> 
+                    
+                    <label for="band_description">*Band descritpion</label>
+                    <input type="text" id="band_description" name="band_description" minlength="3" maxlength="1000" required>
+                    
+                    <label for="members_number">*Αριθμός μελών:</label>
+                    <input type="number" id="members_number" name="members_number" min="1" max="10" value="5" required>
+
+                    <label for="foundedYear">*Έτος δημιουργίας μπάντας:</label>
+                    <input type="number" id="foundedYear" name="foundedYear" min="1960" max="2025" value="1980" required>
+
+                    <label for="band_city">*Πόλη έδρας μπάντας:</label>
+                    <input type="text" id="band_city" name="band_city" minlength="3" maxlength="30" pattern="^[A-Za-zΑ-Ωα-ωάέίήύόώϊϋΰΐ]+$" required>
+
+                    <label for="telephone">*Τηλέφωνο επικοινωνίας:</label>
+                    <input type="tel" id="phone" name="telephone" pattern="^[0 -9]{10,14}$" required>
+
+                    <label for="webpage">Website Link:</label>
+                    <input type="url" id="webpage" name="webpage">
+
+                    <label for="photo">Band Photo Link:</label>
+                    <input type="url" id="photo" name="photo">
+
+                    <button type="submit" class="btn submit-btn">Εγγραφή</button>
+                </form>
+
+
+        </div>
+    </div>
+    <script src="../js/valid_pass.js" defer></script>
+    <script src="../js/band_register.js" defer></script>
+</body>
