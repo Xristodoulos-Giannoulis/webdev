@@ -1,0 +1,231 @@
+/* General Body and Container Styles */
+body {
+    font-family: 'Marcellus', serif;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+.main-container {
+    background: url('../background.jpg') no-repeat center center fixed;
+    background-size: cover;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Align to top */
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+.overlay {
+    width: 100%;
+    max-width: 1200px;
+    background: rgba(0, 0, 0, 0.65); /* Main dark overlay */
+    padding: 30px;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+/* Header Styles */
+#profile-header {
+    display: flex;
+    flex-direction: column; /* Stack items vertically */
+    gap: 20px; /* Reduce gap slightly for vertical layout */
+    align-items: center; /* Center items vertically */
+    justify-content: center; /* Center items horizontally */
+    margin-bottom: 40px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 30px;
+    text-align: center; /* Center text within the header */
+}
+
+.profile-photo {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #fff;
+    margin: 0 auto; /* Center the image */
+}
+
+.profile-info {
+    flex: none; /* Remove flex-grow, let content dictate width */
+    width: 100%; /* Take full width within the column */
+}
+
+.profile-info h1 {
+    margin: 0 0 10px 0;
+    font-size: 3em;
+}
+
+.profile-info .genres,
+.profile-info .description {
+    margin: 10px auto; /* Center block-level elements */
+    font-size: 1.1em;
+    color: #bdc3c7;
+    max-width: 800px;
+}
+
+.profile-info .details {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 0.9em;
+    justify-content: center; /* Center the details spans */
+}
+
+.profile-info .details span {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 8px 12px;
+    border-radius: 5px;
+}
+
+.profile-info .details a {
+    color: #3498db;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.profile-info .details a:hover {
+    color: #5dade2;
+}
+
+
+/* Events and Reviews Sections */
+.events-section, .reviews-section {
+    margin-bottom: 40px;
+    background: rgba(0, 0, 0, 0.3); /* Nested transparent container */
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.events-section h2, .reviews-section h2 {
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+}
+
+.event-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.event-card, .review-card {
+    background: rgba(44, 46, 58, 0.7);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.event-card h4 {
+    margin: 0 0 10px 0;
+    color: #3498db;
+}
+
+.event-card p {
+    margin: 5px 0;
+    color: #bdc3c7;
+    font-size: 0.95em;
+}
+
+#reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.review-card .review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 10px;
+}
+
+.review-card .review-sender {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #ecf0f1;
+}
+
+.review-card .review-rating {
+    color: #f1c40f;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+.review-card .review-body {
+    color: #bdc3c7;
+    line-height: 1.6;
+    margin: 10px 0;
+}
+
+.review-card .review-date {
+    font-size: 0.8em;
+    text-align: right;
+    color: #7f8c8d;
+}
+
+/* Review Button Styles */
+#review-action-container {
+    margin-bottom: 20px;
+    display: flex;
+}
+
+#review-action-container .btn {
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    background-color: #27ae60;
+    color: white;
+    transition: background-color 0.3s;
+}
+
+#review-action-container .btn:hover {
+    background-color: #229954;
+}
+
+/* Fallback messages */
+#upcoming-events p, #past-events p, #reviews-list p {
+    color: #95a5a6;
+}
+
+/* Home Button Styles */
+.home-button {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000; /* Ensure it's above other content */
+}
+
+.home-button .btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #262626;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.home-button .btn:hover {
+    background-color: #444;
+}
+
+.home-button .btn img {
+    width: 18px;
+    height: 18px;
+}

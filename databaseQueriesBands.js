@@ -47,23 +47,27 @@ async function getBandByCredentials(username, password) {
 }
 
 
-async function updateBand(username, newBandName) {
+async function getBandById(bandId) {
   try {
     const conn = await getConnection();
+    const [rows] = await conn.execute('SELECT * FROM bands WHERE band_id = ?', [bandId]);
+    return rows[0]; // returns a single band object or undefined
+  } catch (err) {
+    throw new Error('DB error: ' + err.message);
+  }
+}
 
-    const updateQuery = `
-      UPDATE users
-      SET band_name = ?
-      WHERE username = ?
-    `;
+async function updateBand(bandId, updatedData) {
+  try {
+    const conn = await getConnection();
+    const fields = Object.keys(updatedData).map(field => `${field} = ?`).join(', ');
+    const values = Object.values(updatedData);
+    values.push(bandId);
 
-    const [result] = await conn.execute(updateQuery, [newBandName, username]);
-
-    if (result.affectedRows === 0) {
-      return 'No band found with that username.';
-    }
-
-    return 'Firstname updated successfully.';
+    const query = `UPDATE bands SET ${fields} WHERE band_id = ?`;
+    const [result] = await conn.execute(query, values);
+    
+    return result;
   } catch (err) {
     throw new Error('DB error: ' + err.message);
   }
@@ -100,5 +104,18 @@ async function getBandByName(bandName) {
   }
 }
 
+async function getBandPublicProfile(bandName) {
+    try {
+        const conn = await getConnection();
+        const [rows] = await conn.execute(
+            'SELECT band_name, music_genres, band_description, members_number, foundedYear, band_city, webpage, photo FROM bands WHERE band_name = ?',
+            [bandName]
+        );
+        return rows[0];
+    } catch (err) {
+        throw new Error('DB error: ' + err.message);
+    }
+}
 
-module.exports = {getAllBands, getBandByCredentials, updateBand, deleteBand, getBandByName};
+
+module.exports = {getAllBands, getBandByCredentials, updateBand, deleteBand, getBandByName, getBandById, getBandPublicProfile};

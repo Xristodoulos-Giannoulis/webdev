@@ -14,7 +14,23 @@ async function checkEmailExists(email) {
   return rows[0].exists === 1;
 }
 
+async function checkBandNameExists(bandName) {
+  const conn = await getConnection();
+  const query = 'SELECT EXISTS (SELECT 1 FROM bands WHERE band_name = ?) AS "exists"';
+  const [rows] = await conn.query(query, [bandName]);
+  return rows[0].exists === 1;
+}
+
+async function checkTelephoneExists(telephone) {
+  const conn = await getConnection();
+  const query = 'SELECT EXISTS (SELECT 1 FROM users WHERE telephone = ?) OR EXISTS (SELECT 1 FROM bands WHERE telephone = ?) AS "exists"';
+  const [rows] = await conn.query(query, [telephone, telephone]);
+  return rows[0].exists === 1;
+}
+
 module.exports = {
   checkUsernameExists,
-  checkEmailExists
+  checkEmailExists,
+  checkBandNameExists,
+  checkTelephoneExists
 };

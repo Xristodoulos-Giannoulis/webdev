@@ -70,4 +70,14 @@ async function deleteReviewById(reviewId) {
     }
 }
 
-module.exports = { getReviews, getReviewById, changeReviewStatus, deleteReviewById };
+async function getPendingReviews() {
+    try {
+      const conn = await getConnection();
+      const [rows] = await conn.query("SELECT * FROM reviews WHERE status = 'pending'");
+      return rows;
+    } catch (err) {
+      throw new Error('DB error: ' + err.message);
+    }
+}
+
+module.exports = { getReviews, getReviewById, changeReviewStatus, deleteReviewById, getPendingReviews };

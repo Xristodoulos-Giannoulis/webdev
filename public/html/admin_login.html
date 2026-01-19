@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="../css/admin_login.css">
+</head>
+<body>
+    <div class="main-container">
+        <div class="overlay">
+            <h1 class="welcome-text">Admin Login</h1>
+            <div id="login-container">
+                <form id="admin-login-form" class="app-form">
+                    <label for="username">Username:</label>
+                    <input type="text" id="admin-username" name="username" required>
+                    <label for="password">Password:</label>
+                    <input type="password" id="admin-password" name="password" required>
+                    <div class="button-group">
+                        <button type="submit" class="btn admin-lgin-btn">
+                            <span>Login</span>
+                            <img src="https://img.icons8.com/ios-filled/24/ffffff/login-rounded-right.png" alt="Login Icon">
+                        </button>
+                        <a href="../index.html" class="btn back-home-btn">
+                            <span>Back Home</span>
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="../js/admin_login.js" defer></script>
+</body>
+</html>

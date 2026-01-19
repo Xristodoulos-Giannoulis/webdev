@@ -3,10 +3,13 @@ const path = require('path');
 const { initDatabase, dropDatabase } = require('./database');
 const {insertUser, insertBand, insertReview, insertMessage, insertPublicEvent, insertPrivateEvent } = require('./databaseInsert');
 const {users, bands,public_events,private_events, reviews, messages} = require('./resources');
-const { getAllUsers, getUserByCredentials, updateUser, deleteUser, getUserById }=require('./databaseQueriesUsers');
-const { getAllBands, getBandByCredentials, updateBand, deleteBand, getBandByName}=require('./databaseQueriesBands');
-const { getReviews, getReviewById, changeReviewStatus, deleteReviewById } = require('./databaseQueriesReviews');
-const { checkUsernameExists, checkEmailExists } = require('./db_checks');
+const { getAllUsers, getUserByCredentials, updateUser, deleteUser, getUserById, deleteUserById }=require('./databaseQueriesUsers');
+const { getAllBands, getBandByCredentials, updateBand, deleteBand, getBandByName, getBandById, getBandPublicProfile}=require('./databaseQueriesBands');
+const { getReviews, getReviewById, changeReviewStatus, deleteReviewById, getPendingReviews } = require('./databaseQueriesReviews');
+const { getBandsByCity, getEventCounts, getUserBandCounts, getTotalRevenue } = require('./databaseQueriesStats');
+const { isBandBooked, getEventsForBand } = require('./databaseQueriesEvents');
+const { getAvailability, addSingleAvailability, removeSingleAvailability } = require('./databaseQueriesAvailability');
+const { checkUsernameExists, checkEmailExists, checkBandNameExists, checkTelephoneExists } = require('./db_checks');
 const session = require('express-session');
 const cookieParser = require('cookie-parser');
 
@@ -24,7 +27,72 @@ app.use(session({ //so here the session management is set up for each user
     cookie: { secure: false } 
 }));
 
+// Middleware to check if user is an admin
+const isAdmin = (req, res, next) => {
+    if (req.session.user && req.session.user.type === 'admin') {
+        next();
+    } else {
+        res.status(403).json({ message: 'Forbidden: Admins only' });
+    }
+};
+
 app.use(express.static('public'));
+
+// --- Dynamic Profile Page Endpoints ---
+
+// GET Public Band Profile
+app.get('/api/band/:band_name/profile', async (req, res) => {
+    try {
+        const { band_name } = req.params;
+        const bandProfile = await getBandPublicProfile(band_name);
+
+        if (bandProfile) {
+            res.status(200).json(bandProfile);
+        } else {
+            res.status(404).json({ message: 'Band not found.' });
+        }
+    } catch (error) {
+        res.status(500).json({ message: 'Server error.', error: error.message });
+    }
+});
+
+// GET Band Events
+app.get('/api/band/:band_name/events', async (req, res) => {
+    try {
+        const { band_name } = req.params;
+        const band = await getBandByName(band_name); // We need the ID
+
+        if (!band) {
+            return res.status(404).json({ message: 'Band not found.' });
+        }
+
+        const events = await getEventsForBand(band.band_id);
+        res.status(200).json(events);
+
+    } catch (error) {
+        res.status(500).json({ message: 'Server error.', error: error.message });
+    }
+});
+
+// GET All Bands (for browsing)
+app.get('/api/bands', async (req, res) => {
+    // This endpoint should be accessible by any logged-in user to browse bands
+    if (!req.session.user) {
+        return res.status(401).json({ message: 'Unauthorized: Please log in to browse bands.' });
+    }
+    try {
+        const bands = await getAllBands();
+        // Remove sensitive info like passwords before sending
+        const safeBands = bands.map(band => {
+            const { password, ...rest } = band;
+            return rest;
+        });
+        res.status(200).json(safeBands);
+    } catch (error) {
+        res.status(500).json({ message: 'Server error fetching all bands.', error: error.message });
+    }
+});
+
 
 // Listening for incoming POST requests (for uniqueness, for login), when they come in, 
 // we check the uniqueness of username/email
@@ -41,6 +109,10 @@ app.post('/api/check-uniqueness', async (req, res) => {
       exists = await checkUsernameExists(value);
     } else if (field === 'email') {
       exists = await checkEmailExists(value);
+    } else if (field === 'band_name') {
+      exists = await checkBandNameExists(value);
+    } else if (field === 'telephone') {
+      exists = await checkTelephoneExists(value);
     } else {
       return res.status(400).json({ message: 'Invalid field for uniqueness check.' });
     }
@@ -112,7 +184,8 @@ app.post('/api/login', async (req, res) => {
             // Create session
             req.session.user = {
                 id: user.user_id,
-                username: user.username
+                username: user.username,
+                type: 'user'
             };
             res.status(200).json({ message: 'Login successful!', user: req.session.user });
         } else {
@@ -122,6 +195,258 @@ app.post('/api/login', async (req, res) => {
         res.status(500).json({ message: 'Server error during login.', error: error.message });
     }
 });
+
+// Incoming POST request for BAND LOGIN 
+app.post('/api/login/band', async (req, res) => {
+    const { username, password } = req.body;
+
+    if (!username || !password) {
+        return res.status(400).json({ message: 'Username and password are required.' });
+    }
+
+    try {
+        const bands = await getBandByCredentials(username, password);
+
+        if (bands.length > 0) {
+            const band = bands[0];
+            // Create session
+            req.session.user = {
+                id: band.band_id,
+                username: band.username,
+                type: 'band'
+            };
+            res.status(200).json({ message: 'Login successful!', user: req.session.user });
+        } else {
+            res.status(401).json({ message: 'Invalid username or password.' });
+        }
+    } catch (error) {
+        res.status(500).json({ message: 'Server error during login.', error: error.message });
+    }
+});
+
+// Incoming POST request for ADMIN LOGIN 
+app.post('/api/admin/login', async (req, res) => {
+    const { username, password } = req.body;
+
+    if (username !== 'admin') {
+        return res.status(401).json({ message: 'Invalid username or password.' });
+    }
+
+    if (!username || !password) {
+        return res.status(400).json({ message: 'Username and password are required.' });
+    }
+
+    try {
+        const users = await getUserByCredentials(username, password);
+
+        if (users.length > 0) {
+            const user = users[0];
+            // Create session
+            req.session.user = {
+                id: user.user_id,
+                username: user.username,
+                type: 'admin'
+            };
+            res.status(200).json({ message: 'Login successful!', user: req.session.user });
+        } else {
+            res.status(401).json({ message: 'Invalid username or password.' });
+        }
+    } catch (error) {
+        res.status(500).json({ message: 'Server error during login.', error: error.message });
+    }
+});
+
+// Admin endpoint to get all users
+app.get('/api/admin/users', isAdmin, async (req, res) => {
+    try {
+        const users = await getAllUsers();
+        res.json(users);
+    } catch (error) {
+        res.status(500).json({ message: 'Server error while fetching users.', error: error.message });
+    }
+});
+
+// Admin endpoint to delete a user
+app.delete('/api/admin/users/:userId', isAdmin, async (req, res) => {
+    try {
+        const { userId } = req.params;
+        const affectedRows = await deleteUserById(userId);
+        if (affectedRows > 0) {
+            res.status(200).json({ message: 'User deleted successfully.' });
+        } else {
+            res.status(404).json({ message: 'User not found.' });
+        }
+    } catch (error) {
+        res.status(500).json({ message: 'Server error while deleting user.', error: error.message });
+    }
+});
+
+// Admin endpoint to get all pending reviews
+app.get('/api/admin/reviews/pending', isAdmin, async (req, res) => {
+    try {
+        const reviews = await getPendingReviews();
+        res.json(reviews);
+    } catch (error) {
+        res.status(500).json({ message: 'Server error while fetching pending reviews.', error: error.message });
+    }
+});
+
+// --- Admin Statistics Endpoints ---
+app.get('/api/admin/stats/bands-by-city', isAdmin, async (req, res) => {
+    try {
+        const data = await getBandsByCity();
+        res.json(data);
+    } catch (error) {
+        res.status(500).json({ message: 'Server error fetching bands by city stats.', error: error.message });
+    }
+});
+
+app.get('/api/admin/stats/event-counts', isAdmin, async (req, res) => {
+    try {
+        const data = await getEventCounts();
+        res.json(data);
+    } catch (error) {
+        res.status(500).json({ message: 'Server error fetching event count stats.', error: error.message });
+    }
+});
+
+app.get('/api/admin/stats/user-band-counts', isAdmin, async (req, res) => {
+    try {
+        const data = await getUserBandCounts();
+        res.json(data);
+    } catch (error) {
+        res.status(500).json({ message: 'Server error fetching user/band count stats.', error: error.message });
+    }
+});
+
+app.get('/api/admin/stats/revenue', isAdmin, async (req, res) => {
+    try {
+        const data = await getTotalRevenue();
+        res.json(data);
+    } catch (error) {
+        res.status(500).json({ message: 'Server error fetching revenue stats.', error: error.message });
+    }
+});
+
+// --- Band Endpoints ---
+const isBand = (req, res, next) => {
+    if (req.session.user && req.session.user.type === 'band') {
+        next();
+    } else {
+        res.status(403).json({ message: 'Forbidden: Bands only' });
+    }
+};
+
+app.post('/api/bands/me/events/public', isBand, async (req, res) => {
+    try {
+        const bandId = req.session.user.id;
+        const { event_type, event_datetime, event_description, participants_price, event_city, event_address } = req.body;
+
+        // Basic validation
+        if (!event_type || !event_datetime || !event_description || !participants_price || !event_city || !event_address) {
+            return res.status(400).json({ message: 'All fields are required.' });
+        }
+        
+        // Check if band is already booked for that day
+        const booked = await isBandBooked(bandId, event_datetime);
+        if (booked) {
+            return res.status(409).json({ message: 'You already have an event scheduled for this day.' });
+        }
+
+        const newEvent = {
+            band_id: bandId,
+            event_type,
+            event_datetime,
+            event_description,
+            participants_price,
+            event_city,
+            event_address,
+            // lat/lon can be added later
+            event_lat: null,
+            event_lon: null,
+        };
+
+        await insertPublicEvent(newEvent);
+        
+        // print a comment all the public events code ready.
+        console.log('all the public events code ready.');
+
+        res.status(201).json({ message: 'Public event created successfully!', event: newEvent });
+
+    } catch (error) {
+        res.status(500).json({ message: 'Server error while creating public event.', error: error.message });
+    }
+});
+
+app.get('/api/bands/me/events/tbd', isBand, async (req, res) => {
+    try {
+        const bandId = req.session.user.id;
+        const events = await getTbdEventsForBand(bandId);
+        res.json(events);
+    } catch (error) {
+        res.status(500).json({ message: 'Server error fetching TBD events.', error: error.message });
+    }
+});
+
+app.get('/api/bands/me/availability', isBand, async (req, res) => {
+    try {
+        const bandId = req.session.user.id;
+        const dates = await getAvailability(bandId);
+        res.json(dates);
+    } catch (error) {
+        res.status(500).json({ message: 'Server error fetching availability.', error: error.message });
+    }
+});
+
+// GET Band Availability for a specific band (for users to browse)
+app.get('/api/bands/:band_id/availability', async (req, res) => {
+    if (!req.session.user) {
+        return res.status(401).json({ message: 'Unauthorized: Please log in to view band availability.' });
+    }
+    try {
+        const { band_id } = req.params;
+        const availableDates = await getAvailability(band_id);
+        // getAvailability returns an array of objects like { available_date: 'YYYY-MM-DD' }
+        // We want to return just an array of date strings for easier frontend processing.
+        const dateStrings = availableDates.map(item => item.available_date);
+        res.status(200).json(dateStrings);
+    } catch (error) {
+        res.status(500).json({ message: 'Server error fetching band availability.', error: error.message });
+    }
+});
+
+app.post('/api/bands/me/availability', isBand, async (req, res) => {
+    try {
+        const bandId = req.session.user.id;
+        const { date } = req.body; // Expect a single date string 'YYYY-MM-DD'
+
+        if (!date) {
+            return res.status(400).json({ message: 'Request body must be an object with a "date" property.' });
+        }
+
+        await addSingleAvailability(bandId, date);
+        res.status(200).json({ message: 'Availability added successfully.' });
+    } catch (error) {
+        res.status(500).json({ message: 'Server error updating availability.', error: error.message });
+    }
+});
+
+app.delete('/api/bands/me/availability', isBand, async (req, res) => {
+    try {
+        const bandId = req.session.user.id;
+        const { date } = req.body; // Expect a single date string 'YYYY-MM-DD'
+
+        if (!date) {
+            return res.status(400).json({ message: 'Request body must be an object with a "date" property.' });
+        }
+
+        await removeSingleAvailability(bandId, date);
+        res.status(200).json({ message: 'Availability removed successfully.' });
+    } catch (error) {
+        res.status(500).json({ message: 'Server error updating availability.', error: error.message });
+    }
+});
+
 
 // LOGOUT
 app.post('/api/logout', (req, res) => {
@@ -164,6 +489,54 @@ app.get('/api/user/me', async (req, res) => {
         }
     } catch (error) {
         res.status(500).json({ message: 'Server error.', error: error.message });
+    }
+});
+
+// GET BAND INFO (for profile page)
+app.get('/api/band/me', async (req, res) => {
+    if (!req.session.user || req.session.user.type !== 'band') {
+        return res.status(401).json({ message: 'Not logged in as a band.' });
+    }
+
+    try {
+        const band = await getBandById(req.session.user.id);
+        if (band) {
+            delete band.password; 
+            res.status(200).json(band);
+        } else {
+            res.status(404).json({ message: 'Band not found.' });
+        }
+    } catch (error) {
+        res.status(500).json({ message: 'Server error.', error: error.message });
+    }
+});
+
+// UPDATE BAND INFO
+app.put('/api/band/me', async (req, res) => {
+    if (!req.session.user || req.session.user.type !== 'band') {
+        return res.status(401).json({ message: 'Not logged in as a band.' });
+    }
+
+    try {
+        const bandId = req.session.user.id;
+        const updatedData = req.body;
+
+        if (!updatedData || Object.keys(updatedData).length === 0) {
+            return res.status(400).json({ message: 'No update data provided.' });
+        }
+        // Prevent username and email from being updated
+        delete updatedData.username;
+        delete updatedData.email;
+
+        await updateBand(bandId, updatedData);
+
+        const updatedBand = await getBandById(bandId);
+        delete updatedBand.password;
+
+        res.status(200).json(updatedBand);
+
+    } catch (error) {
+        res.status(500).json({ message: 'Server error while updating band.', error: error.message });
     }
 });
 
@@ -258,6 +631,7 @@ app.get('/reviews/:band_name', async (req, res) => {
         }
 
         const reviews = await getReviews(band_name, ratingFrom, ratingTo);
+        console.log(`Reviews for ${band_name}:`, reviews); // Added for debugging
         res.status(200).json(reviews);
 
     } catch (error) {

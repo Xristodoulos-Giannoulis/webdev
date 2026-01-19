@@ -110,5 +110,15 @@ async function getUserById(id) {
   }
 }
 
+async function deleteUserById(userId) {
+    try {
+      const conn = await getConnection();
+      const [result] = await conn.execute('DELETE FROM users WHERE user_id = ?', [userId]);
+      return result.affectedRows;
+    } catch (err) {
+      throw new Error('DB error: ' + err.message);
+    }
+}
 
-module.exports = {getAllUsers, getUserByCredentials, updateUser, deleteUser, getUserById};
+
+module.exports = {getAllUsers, getUserByCredentials, updateUser, deleteUser, getUserById, deleteUserById};

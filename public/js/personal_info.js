@@ -89,51 +89,56 @@ document.addEventListener('DOMContentLoaded', () => {
         { name: 'Yemen', value: 'YE' }, { name: 'Zambia', value: 'ZM' }, { name: 'Zimbabwe', value: 'ZW' }
     ]; //used gen ai, it's at the personal info and told it I want it the same as how i have the countries in the register page
 
-    const xhr = new XMLHttpRequest();
-    xhr.open('GET', '/api/user/me', true);
-    xhr.withCredentials = true;
-    xhr.onload = function() {
-        if (xhr.status >= 200 && xhr.status < 300) {
-            try {
-                user = JSON.parse(xhr.responseText);
-                console.log('User data received:', user); // Log the received user data
-
-                document.getElementById('username').textContent = user.username;
-                document.getElementById('email').textContent = user.email;
-                document.getElementById('firstname').textContent = user.firstname;
-                document.getElementById('lastname').textContent = user.lastname;
-                document.getElementById('birthdate').textContent = new Date(user.birthdate).toLocaleDateString();
-                document.getElementById('gender').textContent = user.gender;
-
-                // EXERCISE 3:
-                document.getElementById('address').innerHTML = user.address; // VULNERABLE
-                // <svg><style>body{background-color:red;}</style></svg> // input for address example that worked
-                //document.getElementById('address').textContent = user.address; // SECURE
-
-                const countryName = countries.find(c => c.value === user.country)?.name || user.country;
-                document.getElementById('country').textContent = countryName;
-                
-                document.getElementById('city').textContent = user.city;
-                document.getElementById('telephone').textContent = user.telephone;
-            } catch (e) {
-                console.error('Error populating user data:', e);
-                alert('An error occurred while displaying your information. Please check the console for details.');
+    // Initial user data fetch
+    const fetchUserData = new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('GET', '/api/user/me', true);
+        xhr.withCredentials = true;
+        xhr.onload = function() {
+            if (xhr.status >= 200 && xhr.status < 300) {
+                try {
+                    user = JSON.parse(xhr.responseText);
+                    console.log('User data received:', user); // Log the received user data
+                    populateUserInfo(user);
+                    resolve(user);
+                } catch (e) {
+                    console.error('Error parsing user data:', e);
+                    alert('An error occurred while displaying your information. Please check the console for details.');
+                    reject(e);
+                }
+            } else {
+                console.error('Failed to fetch user information:', xhr.status, xhr.statusText);
+                window.location.href = '../index.html'; // Redirect on auth failure or other error
+                reject(new Error('Failed to fetch user information'));
             }
-
-        } else {
+        };
+        xhr.onerror = function() {
+            console.error('Failed to fetch user information (network error):');
+            alert('A network error occurred. Redirecting to home page.');
             window.location.href = '../index.html';
-        }
-    };
-    xhr.onerror = function() {
-        console.error('Failed to fetch user information:');
-        alert('An error occurred. Redirecting to home page.');
-        window.location.href = '../index.html';
-    };
-    xhr.send();
+            reject(new Error('Network error'));
+        };
+        xhr.send();
+    });
+
+    function populateUserInfo(user) {
+        document.getElementById('username').textContent = user.username;
+        document.getElementById('email').textContent = user.email;
+        document.getElementById('firstname').textContent = user.firstname;
+        document.getElementById('lastname').textContent = user.lastname;
+        document.getElementById('birthdate').textContent = new Date(user.birthdate).toLocaleDateString();
+        document.getElementById('gender').textContent = user.gender;
+        document.getElementById('address').textContent = user.address;
+        const countryName = countries.find(c => c.value === user.country)?.name || user.country;
+        document.getElementById('country').textContent = countryName;
+        document.getElementById('city').textContent = user.city;
+        document.getElementById('telephone').textContent = user.telephone;
+    }
 
 
-    document.querySelectorAll('.edit-btn').forEach(originalEditButton => { //looping through all edit buttons
-        originalEditButton.addEventListener('click', () => {  //adding an event listener for each one
+    // --- Event Listeners for Editing User Info ---
+    document.querySelectorAll('.edit-btn').forEach(originalEditButton => {
+        originalEditButton.addEventListener('click', () => {
             const field = originalEditButton.dataset.field;
             const infoItem = originalEditButton.closest('.info-item');
             const p = infoItem.querySelector('p');
@@ -143,8 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             let input;
-
-            if (field === 'gender') { //if gender, radio buttons
+            if (field === 'gender') {
                 input = document.createElement('div');
                 input.classList.add('gender-radio-group');
                 const genders = ['male', 'female', 'other'];
@@ -154,8 +158,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     radio.name = 'gender';
                     radio.value = genderValue;
                     radio.id = `gender-${genderValue}`;
-                    if (user.gender.toLowerCase() === genderValue) { 
-                        radio.checked = true; //check the previously chosen gender
+                    if (user.gender.toLowerCase() === genderValue) {
+                        radio.checked = true;
                     }
                     const label = document.createElement('label');
                     label.htmlFor = `gender-${genderValue}`;
@@ -163,9 +167,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     input.appendChild(radio);
                     input.appendChild(label);
                 });
-            } else if (field === 'country') { //if country, dropdown
+            } else if (field === 'country') {
                 input = document.createElement('select');
-                input.classList.add('form-select'); //something about bootstrap, used a bit gen ai
+                input.classList.add('form-select');
                 countries.forEach(countryData => {
                     const option = document.createElement('option');
                     option.value = countryData.value;
@@ -191,33 +195,33 @@ document.addEventListener('DOMContentLoaded', () => {
             const saveBtn = document.createElement('button');
             saveBtn.textContent = 'Save';
             saveBtn.classList.add('save-btn', 'btn');
-            
+
             const cancelBtn = document.createElement('button');
             cancelBtn.textContent = 'Cancel';
             cancelBtn.classList.add('cancel-btn', 'btn');
-            
-            originalEditButton.style.display = 'none';  //edit button is removed when editing
-            
+
+            originalEditButton.style.display = 'none';
+
             const buttonContainer = originalEditButton.parentNode;
             buttonContainer.appendChild(saveBtn);
             buttonContainer.appendChild(cancelBtn);
 
-            cancelBtn.addEventListener('click', () => {  //if cancel is clicked, return to original value
+            cancelBtn.addEventListener('click', () => {
                 p.style.display = 'block';
                 input.remove();
                 saveBtn.remove();
                 cancelBtn.remove();
-                originalEditButton.style.display = 'inline-block'; //the original edit button reappears
-            }); 
+                originalEditButton.style.display = 'inline-block';
+            });
 
-            saveBtn.addEventListener('click', () => { //when the actual save button is pressed
+            saveBtn.addEventListener('click', () => {
                 let newValue;
                 if (field === 'gender') {
-                    newValue = input.querySelector('input[name="gender"]:checked').value; //this returns the value of the selected radio button
+                    newValue = input.querySelector('input[name="gender"]:checked').value;
                 } else {
                     newValue = input.value;
                 }
-                
+
                 const updateXhr = new XMLHttpRequest();
                 updateXhr.open('PUT', '/api/user/me', true);
                 updateXhr.setRequestHeader('Content-Type', 'application/json');
@@ -226,16 +230,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 updateXhr.onload = function() {
                     if (updateXhr.status >= 200 && updateXhr.status < 300) {
                         const updatedUser = JSON.parse(updateXhr.responseText);
-                        user = updatedUser; 
+                        user = updatedUser;
 
                         if (field === 'birthdate') {
                             p.textContent = new Date(newValue).toLocaleDateString();
                         } else if (field === 'country') {
-                             p.textContent = countries.find(c => c.value === newValue)?.name || newValue; //display country name instead of code (gen ai)
+                            p.textContent = countries.find(c => c.value === newValue)?.name || newValue;
                         } else {
                             p.textContent = newValue;
                         }
-                        
+
                         p.style.display = 'block';
                         input.remove();
                         saveBtn.remove();
@@ -255,4 +259,22 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     });
+
+    // --- Logout Functionality ---
+    const logoutButtonElement = document.getElementById('logout-btn');
+    if (logoutButtonElement) {
+        logoutButtonElement.addEventListener('click', async () => {
+            try {
+                const response = await fetch('/api/logout', { method: 'POST' });
+                if (response.ok) {
+                    window.location.href = '../index.html'; // Redirect to home page after logout
+                } else {
+                    alert('Failed to logout.');
+                }
+            } catch (error) {
+                console.error('Logout error:', error);
+                alert('An error occurred during logout.');
+            }
+        });
+    }
 });

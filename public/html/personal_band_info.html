@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Band Personal Information</title>
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/personal_info.css"> <!-- Linked to personal_info.css -->
+</head>
+<body>
+    <div class="user-register"> <!-- Changed to user-register -->
+        <div class="overlay">
+            <div class="back_button">
+                <a href="./band_dashboard.html" class="btn back-btn">
+                    <span>Back to Dashboard</span>
+                    <img src="https://img.icons8.com/ios-filled/24/ffffff/back--v1.png" alt="Back Icon">
+                </a>
+            </div>
+            <h1>Your Band's Information</h1>
+            <div class="info-grid">
+                <!-- Non-editable fields -->
+                <div class="imp-info-item">
+                    <label>Username</label>
+                    <p id="username"></p>
+                </div>
+                <div class="imp-info-item">
+                    <label>Email</label>
+                    <p id="email"></p>
+                </div>
+
+                <!-- Editable fields -->
+                <div class="info-item">
+                    <div>
+                        <label>Band Name</label>
+                        <p id="band_name"></p>
+                    </div>
+                    <button class="edit-btn" data-field="band_name">
+                        <img src="https://img.icons8.com/ios-glyphs/24/ffffff/pencil--v1.png" alt="Edit">
+                    </button>
+                </div>
+                <div class="info-item">
+                    <div>
+                        <label>Music Genres</label>
+                        <p id="music_genres"></p>
+                    </div>
+                    <button class="edit-btn" data-field="music_genres">
+                        <img src="https://img.icons8.com/ios-glyphs/24/ffffff/pencil--v1.png" alt="Edit">
+                    </button>
+                </div>
+                <div class="info-item full-width">
+                    <div>
+                        <label>Description</label>
+                        <p id="band_description"></p>
+                    </div>
+                    <button class="edit-btn" data-field="band_description">
+                        <img src="https://img.icons8.com/ios-glyphs/24/ffffff/pencil--v1.png" alt="Edit">
+                    </button>
+                </div>
+                <div class="info-item">
+                    <div>
+                        <label>Members</label>
+                        <p id="members_number"></p>
+                    </div>
+                    <button class="edit-btn" data-field="members_number">
+                        <img src="https://img.icons8.com/ios-glyphs/24/ffffff/pencil--v1.png" alt="Edit">
+                    </button>
+                </div>
+                <div class="info-item">
+                    <div>
+                        <label>Founded Year</label>
+                        <p id="foundedYear"></p>
+                    </div>
+                    <button class="edit-btn" data-field="foundedYear">
+                        <img src="https://img.icons8.com/ios-glyphs/24/ffffff/pencil--v1.png" alt="Edit">
+                    </button>
+                </div>
+                <div class="info-item">
+                    <div>
+                        <label>City</label>
+                        <p id="band_city"></p>
+                    </div>
+                    <button class="edit-btn" data-field="band_city">
+                        <img src="https://img.icons8.com/ios-glyphs/24/ffffff/pencil--v1.png" alt="Edit">
+                    </button>
+                </div>
+                <div class="info-item">
+                    <div>
+                        <label>Telephone</label>
+                        <p id="telephone"></p>
+                    </div>
+                    <button class="edit-btn" data-field="telephone">
+                        <img src="https://img.icons8.com/ios-glyphs/24/ffffff/pencil--v1.png" alt="Edit">
+                    </button>
+                </div>
+                <div class="info-item">
+                    <div>
+                        <label>Webpage</label>
+                        <p id="webpage"></p>
+                    </div>
+                    <button class="edit-btn" data-field="webpage">
+                        <img src="https://img.icons8.com/ios-glyphs/24/ffffff/pencil--v1.png" alt="Edit">
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../js/personal_band_info.js" defer></script>
+</body>
+</html>

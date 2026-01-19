@@ -1,0 +1,254 @@
+body {
+    margin: 0;
+    padding: 0%;
+    font-family: 'Marcellus', serif;
+}
+
+.main-container {
+    background: url('../background.jpg') no-repeat center center fixed;
+    background-size: cover;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 40px 20px;
+    box-sizing: border-box;
+    overflow-y: auto; /* Allow the entire page to scroll */
+}
+
+.overlay {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 40px;
+    border-radius: 10px;
+    max-width: 900px; /* Default width, can be adjusted for specific views */
+    width: 100%;
+    position: relative;
+}
+
+.overlay h1 {
+    margin-bottom: 30px;
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    min-width: 150px;
+    color: white;
+    font-family: 'Marcellus', serif;
+    text-decoration: none;
+}
+
+.btn span {
+    flex-grow: 1;
+    text-align: center;
+}
+
+.btn img {
+    margin-left: 10px;
+}
+
+/* Specific Button Colors */
+.user-btn {
+    background-color: #4a90e2; /* Blue */
+}
+
+.user-btn:hover {
+    background-color: #357abd;
+}
+
+.green-btn {
+    background-color: #28a745; /* Green */
+}
+
+.green-btn:hover {
+    background-color: #218838;
+}
+
+.red-btn {
+    background-color: #92121f; /* Red */
+}
+
+.red-btn:hover {
+    background-color: #7b1721;
+}
+
+.purple-btn {
+    background-color: #8e44ad;
+    color: white;
+}
+
+.purple-btn:hover {
+    background-color: #7d3c98;
+}
+
+.dark-blue-btn {
+    background-color: #2c3e50;
+    color: white;
+}
+
+.dark-blue-btn:hover {
+    background-color: #212f3d;
+}
+
+.dark-green-btn {
+    background-color: #1e8449;
+    color: white;
+}
+
+.dark-green-btn:hover {
+    background-color: #196f3d;
+}
+
+.black-btn {
+    background-color: #212529; /* Dark */
+    color: white;
+}
+
+.black-btn:hover {
+    background-color: #343a40;
+}
+
+.back_button {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #262626;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    min-width: auto;
+}
+
+.back-btn:hover {
+    background-color: #444;
+}
+
+.back-btn img {
+    width: 18px;
+    height: 18px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Specific to Band Dashboard Layout */
+#dashboard-actions .button-group {
+    margin-top: 20px; /* Adjust spacing between rows of buttons */
+    justify-content: center;
+}
+
+#dashboard-actions .btn {
+    min-width: 220px; /* Ensure buttons have consistent width */
+    height: 50px; /* Consistent height */
+    padding: 0 15px; /* Adjust padding if needed */
+}
+
+#dashboard-actions .btn span {
+    margin-right: 8px;
+}
+
+#dashboard-actions .btn img {
+    margin-left: 8px;
+}
+
+/* Form Container Styles */
+#form-container, #tbd-events-container {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+    text-align: left;
+}
+
+#form-container h2, #tbd-events-container h2 {
+    margin-top: 0;
+    color: #4a90e2; /* Blue for headings */
+}
+
+#form-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+#form-container input[type="text"],
+#form-container input[type="datetime-local"],
+#form-container input[type="number"],
+#form-container textarea {
+    width: calc(100% - 24px); /* Full width minus padding */
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(0, 0, 0, 0.3);
+    color: white;
+    font-size: 1rem;
+    box-sizing: border-box;
+    font-family: 'Marcellus', serif;
+}
+
+#form-container input:focus, #form-container textarea:focus {
+    outline: none;
+    border-color: #4a90e2; /* Blue focus */
+    background: rgba(0, 0, 0, 0.5);
+}
+
+#form-container button[type="submit"] {
+    margin-top: 20px;
+}
+
+.logout-container {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+}
+
+/* TBD Events Table Styles - Copied from admin_dashboard.css for now */
+.tbd-events-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: white;
+    margin-top: 20px;
+}
+.tbd-events-table th, .tbd-events-table td {
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 12px;
+    text-align: left;
+}
+.tbd-events-table th {
+    background-color: rgba(0, 0, 0, 0.3);
+}
+.tbd-events-table .btn {
+    padding: 5px 10px;
+    min-width: auto;
+    font-size: 0.9rem;
+}

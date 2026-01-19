@@ -4,37 +4,46 @@ body{
     font-family: 'Marcellus', serif;
 }
 
-.user-register {
+.user-register { /* Renamed from .user-register for consistency */
     background: url('../background.jpg') no-repeat center center;
     background-size: cover;
     width: 100%;
     min-height: 100vh;
     display: flex;
-    align-items: center;
+    align-items: center; /* Reverted to center */
     justify-content: center;
     text-align: center;
     color: white;
     padding: 40px 20px;
     box-sizing: border-box;
+    /* Removed overflow-y: auto */
 }
 
 .overlay {
     background: rgba(0, 0, 0, 0.65);
     padding: 40px;
     border-radius: 10px;
-    max-width: 900px;
+    max-width: 600px; /* Reverted to 600px as per user's request */
     width: 100%;
+    /* Removed position: relative */
 }
 
-.overlay h1 {
+.overlay h1 { /* Removed .overlay h2 as it's not needed for this page */
     margin-bottom: 30px;
 }
+
+/* Removed #personal-info-main as it's not needed in HTML anymore */
+
 
 .info-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 20px 30px;
     text-align: left;
+}
+
+.imp-info-item {
+    background: rgba(0, 0, 0, 0.2); /* Greyed-out look */
 }
 
 .info-item, .imp-info-item {
@@ -47,10 +56,6 @@ body{
     display: flex;
     align-items: center;
     justify-content: space-between;
-}
-
-.imp-info-item {
-    background: rgba(0, 0, 0, 0.2); /* Greyed-out look */
 }
 
 .info-item label, .imp-info-item label {
@@ -85,4 +90,152 @@ body{
 
 .edit-btn:hover {
     background-color: rgba(255, 255, 255, 0.1);
+}
+
+.hidden {
+    display: none;
+}
+
+/* Removed all Browse Bands View related styles */
+
+/* General Button Styles */
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 30px; /* Spacing for button groups */
+}
+
+/* Existing .btn styles (no change here) */
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Center content for buttons without spans */
+    padding: 12px 20px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    min-width: 150px;
+    color: white;
+    font-family: 'Marcellus', serif;
+    text-decoration: none;
+}
+
+.btn span {
+    flex-grow: 1;
+    text-align: center;
+}
+
+.btn img {
+    margin-left: 10px;
+}
+
+/* Specific Button Colors (retained as they are general) */
+.user-btn {
+    background-color: #4a90e2; /* A nice blue */
+}
+
+.user-btn:hover {
+    background-color: #357abd;
+}
+
+.green-btn {
+    background-color: #28a745; /* Green color for positive actions */
+}
+
+.green-btn:hover {
+    background-color: #218838;
+}
+
+.red-btn {
+    background-color: #92121f; /* Red color for warning/destructive actions, consistent with style.css */
+}
+
+.red-btn:hover {
+    background-color: #7b1721;
+}
+
+.grey-btn {
+    background-color: #808080; /* Grey */
+}
+
+.grey-btn:hover {
+    background-color: #696969;
+}
+
+.black-btn {
+    background-color: #212529; /* A dark, near-black color */
+}
+
+.black-btn:hover {
+    background-color: #343a40;
+}
+
+/* Removed .blue-btn as it was specific to browse bands */
+
+
+/* Back Button Styles (retained as they are general) */
+.back_button {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #262626;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    min-width: auto;
+}
+
+.back-btn:hover {
+    background-color: #444;
+}
+
+.back-btn img {
+    width: 18px;
+    height: 18px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Removed Event Form Styles (if any were specific to browse bands or not needed) */
+/* Retained other general styles that are not specific to browse bands */
+
+.save-btn {
+    background-color: #28a745; /* Green */
+    border-color: #28a745;
+    margin-left: 10px;
+    min-width: auto; /* Smaller save button */
+    padding: 8px 15px;
+    font-size: 1rem;
+}
+
+.save-btn:hover {
+    background-color: #218838;
+}
+
+.cancel-btn {
+    background-color: #dc3545; /* Red */
+    border-color: #dc3545;
+    min-width: auto; /* Smaller cancel button */
+    padding: 8px 15px;
+    font-size: 1rem;
+}
+
+.cancel-btn:hover {
+    background-color: #c82333;
 }

@@ -229,3 +229,206 @@ body{
 .button-group a {
     text-decoration: none;
 }
+
+/* Browse Bands View */
+#browse-bands-view {
+    text-align: center;
+    width: 100%; /* Ensure it takes available width */
+}
+
+#browse-bands-view h2 {
+    margin-bottom: 30px;
+}
+
+.band-cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.band-card {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease;
+}
+
+.band-card:hover {
+    /* transform: translateY(-5px); // Removed hover effect */
+}
+
+.band-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #62a832; /* Green border */
+    margin-bottom: 15px;
+}
+
+.band-card h3 {
+    margin: 10px 0;
+    font-size: 1.8em;
+    color: #62a832; /* Green for band name */
+}
+
+.band-card .genre {
+    font-style: italic;
+    color: #ccc;
+    margin-bottom: 10px;
+}
+
+.band-card .description {
+    font-size: 0.95em;
+    color: #e0e0e0;
+    margin-bottom: 20px;
+    flex-grow: 1; /* Allow description to take available height */
+}
+
+.band-card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: auto; /* Push buttons to the bottom */
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap; /* Allow buttons to wrap on smaller cards */
+}
+
+.band-card-actions .btn {
+    min-width: unset; /* Override default min-width */
+    width: auto;
+    flex: 1; /* Distribute space evenly */
+    padding: 10px 15px;
+    font-size: 0.9rem;
+}
+
+.band-card-actions .btn img {
+    margin-left: 5px;
+    width: 20px;
+    height: 20px;
+}
+
+/* Specific button styles for band cards */
+.band-card-actions .blue-btn { /* See Profile button */
+    background-color: #3498db; /* A clear blue */
+    color: white;
+}
+
+.band-card-actions .blue-btn:hover {
+    background-color: #2980b9;
+}
+
+.date-book-btn { /* See Available Dates button */
+    background-color: #f39c12; /* Orange color for dates */
+    color: white;
+}
+
+.date-book-btn:hover {
+    background-color: #e67e22;
+}
+
+/* Adjustments to main layout for scrolling content */
+.main-container {
+    background: url('../background.jpg') no-repeat center center fixed; /* Keep fixed background */
+    background-size: cover;
+    width: 100%;
+    min-height: 100vh; /* Allow content to make container taller */
+    display: flex;
+    align-items: flex-start; /* Align content to top */
+    justify-content: center;
+    text-align: center;
+    color: white;
+    font-family: 'Marcellus', serif;
+    padding: 40px 0; /* Add vertical padding */
+    box-sizing: border-box;
+    overflow-y: auto; /* Enable page scrolling */
+}
+
+.overlay {
+    background: rgba(0, 0, 0, 0.65); /* More opaque */
+    padding: 40px;
+    border-radius: 10px;
+    position: relative;
+    max-width: 600px; /* Reverted to 600px as per user's request */
+    width: 100%;
+}
+
+.overlay-wide {
+    max-width: 1200px; /* Wider for browse bands view */
+}
+
+/* Adjustments for initial dashboard button group */
+#profile-container .button-group {
+    margin-top: 20px;
+}
+
+#browse-bands-back-container {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 10; /* Ensure it's above other content */
+}
+
+/* Styling for the collapsible available dates panel */
+.available-dates-panel {
+    background: rgba(255, 255, 255, 0.05);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    margin-top: 15px;
+    padding: 15px;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    width: 100%;
+    text-align: left;
+}
+
+.available-dates-panel .available-dates-title {
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #f39c12; /* Matching the orange book button */
+}
+
+.available-dates-panel .dates-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.available-date-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 8px 12px;
+    border-radius: 5px;
+}
+
+.available-date-item span {
+    font-size: 1.1em;
+    color: #ecf0f1;
+}
+
+.available-date-item .request-book-btn {
+    background-color: #9b59b6; /* Purple for request to book */
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 0.9em;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.3s ease;
+}
+
+.available-date-item .request-book-btn:hover {
+    background-color: #8e44ad;
+}
+
+.available-dates-panel p {
+    color: #ccc; /* General text color for loading/error messages */
+    text-align: center;
+}

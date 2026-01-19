@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Band Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <link rel="stylesheet" href="../css/band_dashboard.css">
+</head>
+<body>
+    <div class="main-container">
+        <div class="overlay">
+            <div id="back-button-container" class="back_button hidden">
+                <button id="back-btn" class="btn back-btn">
+                    <img src="https://img.icons8.com/ios-filled/24/ffffff/back--v1.png" alt="Back Icon">
+                    <span>Back</span>
+                </button>
+            </div>
+            <h1>Band Dashboard</h1>
+            <p>Welcome to your personal dashboard. What would you like to do?</p>
+            <div id="dashboard-actions">
+                <div class="button-group" style="margin-top: 30px;">
+                    <a href="./personal_band_info.html" class="btn user-btn">
+                        <span>Check Info</span>
+                        <img src="https://img.icons8.com/ios-filled/24/ffffff/info.png" alt="Info Icon">
+                    </a>
+                    <button id="set-availability-btn" class="btn green-btn">
+                        <span>Set Availability</span>
+                        <img src="https://img.icons8.com/ios-filled/24/ffffff/calendar--v1.png" alt="Calendar Icon">
+                    </button>
+                </div>
+                <div class="button-group" style="margin-top: 20px;">
+                    <button id="see-requests-btn" class="btn red-btn">
+                        <span>See Requests</span>
+                        <img src="https://img.icons8.com/material-outlined/24/ffffff/filled-message.png" alt="Envelope Icon">
+                    </button>
+                    <button id="submit-public-event-btn" class="btn purple-btn">
+                        <span>Submit Public Event</span>
+                        <img src="https://img.icons8.com/ios-filled/24/ffffff/add-property.png" alt="Add Event Icon">
+                    </button>
+                </div>
+                <div class="button-group" style="margin-top: 20px;">
+                    <button id="tbd-events-btn" class="btn dark-blue-btn">
+                        <span>TBD Events</span>
+                    </button>
+                    <a id="see-profile-btn" href="#" class="btn dark-green-btn">
+                        <span>See Profile</span>
+                        <img src="https://img.icons8.com/ios-filled/24/ffffff/view-details.png" alt="Profile Icon">
+                    </a>
+                </div>
+            </div>
+            <div id="form-container" class="hidden" style="margin-top: 20px;">
+                <!-- Public event form will be injected here -->
+            </div>
+            <div id="tbd-events-container" class="hidden" style="margin-top: 20px;">
+                <!-- TBD events list will be injected here -->
+            </div>
+            <div id="logout-container" class="logout-container">
+                <button id="logout-btn" class="btn black-btn">
+                    <span>Logout</span>
+                    <img src="https://img.icons8.com/ios-filled/24/ffffff/logout-rounded-left.png" alt="Logout Icon">
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="../js/band_dashboard.js" defer></script>
+</body>
+</html>

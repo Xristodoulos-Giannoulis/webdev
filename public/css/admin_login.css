@@ -1,0 +1,97 @@
+body {
+    font-family: 'Marcellus', serif;
+    background-image: url('../background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.main-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.overlay {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 40px;
+    border-radius: 10px;
+    color: white;
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+}
+
+.welcome-text {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+#login-container {
+    display: block;
+}
+
+.app-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.app-form label {
+    font-size: 1.2em;
+    margin-bottom: 5px;
+    text-align: left;
+}
+
+.app-form input {
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    text-decoration: none;
+}
+
+.btn span {
+    margin-right: 10px;
+}
+
+.admin-lgin-btn {
+    background-color: #c0392b;
+}
+
+.admin-lgin-btn:hover {
+    background-color: #a93226;
+}
+
+.back-home-btn {
+    background-color: #212529; /* Darker grey */
+    justify-content: center; /* Center the text since there is no icon */
+}
+
+.back-home-btn:hover {
+    background-color: #000; /* Black on hover */
+}
